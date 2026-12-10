@@ -99,5 +99,9 @@
   },
   "allowScripts": {
     "uglifyjs-webpack-plugin@0.4.6": true
+  },
+  "overrides": {
+    "@types/cheerio": "0.22.8",
+    "@types/history": "4.6.2"
   }
 }
