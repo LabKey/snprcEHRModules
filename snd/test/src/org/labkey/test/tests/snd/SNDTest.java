@@ -2286,7 +2286,7 @@ public class SNDTest extends BaseWebDriverTest
 
         log("Edit the source query and verify snapshot is updated");
         goToSchemaBrowser();
-        querySourcePage = editQuerySource("study", sourceQueryName);
+        querySourcePage = editQuerySourceAndProperties("study", sourceQueryName);
         querySourcePage.setSource(updatedSourceQuery)
                 .clickSaveAndFinish();
 
