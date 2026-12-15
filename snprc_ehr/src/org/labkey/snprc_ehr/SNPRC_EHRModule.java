@@ -18,7 +18,6 @@ package org.labkey.snprc_ehr;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.labkey.api.audit.AuditLogService;
 import org.labkey.api.data.Container;
 import org.labkey.api.data.DbSchema;
 import org.labkey.api.data.ObjectFactory;
@@ -51,7 +50,6 @@ import org.labkey.api.view.ViewContext;
 import org.labkey.api.view.WebPartFactory;
 import org.labkey.api.view.WebPartView;
 import org.labkey.api.view.template.ClientDependency;
-import org.labkey.snprc_ehr.audit.BiocontainmentObservationsAuditProvider;
 import org.labkey.snprc_ehr.buttons.SnprcUserEditButton;
 import org.labkey.snprc_ehr.controllers.AnimalGroupsController;
 import org.labkey.snprc_ehr.controllers.AnimalsHierarchyController;
@@ -68,7 +66,6 @@ import org.labkey.snprc_ehr.demographics.CurrentAccountsDemographicsProvider;
 import org.labkey.snprc_ehr.demographics.CurrentDietDemographicsProvider;
 import org.labkey.snprc_ehr.demographics.CurrentPedigreeDemographicsProvider;
 import org.labkey.snprc_ehr.demographics.DeathsDemographicsProvider;
-import org.labkey.snprc_ehr.demographics.EarliestHousingDemographicsProvider;
 import org.labkey.snprc_ehr.demographics.IdHistoryDemographicsProvider;
 import org.labkey.snprc_ehr.demographics.LastBcsDemographicsProvider;
 import org.labkey.snprc_ehr.demographics.LastHousingDemographicsProvider;
@@ -158,9 +155,6 @@ public class SNPRC_EHRModule extends ExtendedSimpleModule
     {
         EHRService.get().registerModule(this);
 
-        // Register the Biocontainment Observations audit log, populated by BiocontainmentObservationsAuditLogTask
-        // (see resources/etls/BiocontainmentObservations.xml step2) since the dataset's bulkLoad="true"
-        AuditLogService.get().registerAuditType(new BiocontainmentObservationsAuditProvider());
 
         Resource r = getModuleResource("/scripts/snprc_triggers.js");
         assert r != null;
