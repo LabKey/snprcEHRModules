@@ -124,7 +124,7 @@ public class AnimalAssignmentDisplayColumnFactory implements DisplayColumnFactor
                     String assignmentStatus = PageFlowUtil.filter(rs.getString("assignmentStatus"));
                     String remark = PageFlowUtil.filter(rs.getString("remark"));
                     sb.append("<tr><td>" + protocol + "</td><td>" + date + "</td><td>" + assignmentStatus + "</td>");
-                    sb.append("<td>" + remark + "</td>" + "<td></tr>");
+                    sb.append("<td>" + remark + "</td></tr>");
                 }
             });
             sb.append("</table>");
