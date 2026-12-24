@@ -662,9 +662,7 @@ public class SNPRC_EHRTest extends AbstractGenericEHRTest
         click(Ext4Helper.Locators.ext4Button("Create Folders"));
 
         waitForTextToDisappear("No directory found for this animal. To upload files, you must create the folders first.");
-        waitForTextToDisappear("Loading...");
-        waitForText(WAIT_FOR_PAGE * 2, "Anesthesia Reports");
-        assertTextPresent("Anesthesia Reports", "Cardiology Docs", "Dental Records", "Images", "Lab Reports", "Misc Docs", "Pathology Reports", "Procurement Docs", "Radiology Reports", "Surgery Sheets");
+        waitForText(WAIT_FOR_PAGE * 2, "Anesthesia Reports", "Cardiology Docs", "Dental Records", "Images", "Lab Reports", "Misc Docs", "Pathology Reports", "Procurement Docs", "Radiology Reports", "Surgery Sheets");
 
     }
 
@@ -790,9 +788,8 @@ public class SNPRC_EHRTest extends AbstractGenericEHRTest
         new SNPRCAnimalHistoryPage(getDriver())
                 .searchSingleAnimal("12345");
         waitForText("Overview: 12345");
-        waitForTextToDisappear("Loading...");
         //spot check a few of the data points
-        assertTextPresent("S043365 / A1", "There are no active medications", "Rhesus");
+        waitForText("S043365 / A1", "There are no active medications", "Rhesus");
     }
 
     @Test
