@@ -5,10 +5,10 @@
   "scripts": {
     "setup": "npm ci --legacy-peer-deps",
     "build": "npm run build-dev",
-    "build-dev": "npm run clean && cross-env NODE_ENV=development webpack --config node_modules/@labkey/build/webpack/dev.config.js --color",
-    "build-prod": "npm run clean && cross-env NODE_ENV=production webpack --config node_modules/@labkey/build/webpack/prod.config.js --color --progress --profile",
+    "build-dev": "npm run clean && cross-env NODE_ENV=development rspack build --config node_modules/@labkey/build/configs/dev.config.js",
+    "build-prod": "npm run clean && cross-env NODE_ENV=production rspack build --config node_modules/@labkey/build/configs/prod.config.js",
     "clean": "rimraf resources/views/gen && rimraf resources/web/gen",
-    "start": "cross-env NODE_ENV=development webpack serve --config node_modules/@labkey/build/webpack/watch.config.js",
+    "start": "cross-env NODE_ENV=development rspack serve --config node_modules/@labkey/build/configs/watch.config.js",
     "start-link": "cross-env LINK=true npm run start",
     "test": "cross-env NODE_ENV=test jest",
     "test:debug": "node --inspect-brk ./node_modules/jest/bin/jest --runInBand",
@@ -21,9 +21,12 @@
     "@labkey/components": "2.349.6"
   },
   "devDependencies": {
+    "@babel/core": "7.29.21",
     "@babel/plugin-transform-runtime": "^7.11.5",
     "@babel/polyfill": "^7.11.5",
-    "@labkey/build": "7.0.1",
+    "@babel/preset-env": "7.29.20",
+    "@babel/preset-react": "7.29.17",
+    "@labkey/build": "10.1.7",
     "@labkey/eslint-config": "1.1.3",
     "@testing-library/jest-dom": "~5.16.5",
     "@testing-library/react": "~12.1.5",
@@ -45,9 +48,10 @@
     "jest-teamcity-reporter": "^0.9.0",
     "react-test-renderer": "^16.14.0",
     "setimmediate": "1.0.5",
-    "ts-jest": "29.0.3"
+    "ts-jest": "29.4.15"
   },
   "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
     "core-js@2.6.12": true,
     "fsevents@2.3.3": true,
     "vis-network@6.5.2": true
@@ -76,8 +80,7 @@
       "^.+\\.tsx?$": [
         "ts-jest",
         {
-          "isolatedModules": true,
-          "tsconfig": "node_modules/@labkey/build/webpack/tsconfig.json"
+          "tsconfig": "node_modules/@labkey/build/configs/tsconfig.test.json"
         }
       ],
       "^.+\\.jsx?$": "babel-jest"
