@@ -17,7 +17,7 @@ import { getReportPath } from './services/printToPDF'
 import InfoPanel from '../Shared/components/InfoPanel'
 
 export default class BirthRecordReport extends React.Component {
-    state = new BirthRecordState();
+    state = BirthRecordState();
 componentDidMount() {
         Promise.resolve(this.loadLists()).catch = error => {
             console.log(`Error in componentDidMount: ${error}`)
