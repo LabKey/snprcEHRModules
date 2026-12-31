@@ -43,7 +43,7 @@ public class SNPRC_schedulerModule extends DefaultModule
     @Override
     public @Nullable Double getSchemaVersion()
     {
-        return 26.001;
+        return 27.000;
     }
 
     @Override
