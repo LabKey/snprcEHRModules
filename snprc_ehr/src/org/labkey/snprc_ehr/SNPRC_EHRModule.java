@@ -91,6 +91,7 @@ import org.labkey.snprc_ehr.history.DietDataSource;
 import org.labkey.snprc_ehr.history.LabworkDataSource;
 import org.labkey.snprc_ehr.history.LabworkType;
 import org.labkey.snprc_ehr.history.OffspringDataSource;
+import org.labkey.snprc_ehr.notification.SSRSNotificationTestCase;
 import org.labkey.snprc_ehr.notification.SampleSSRSNotification;
 import org.labkey.snprc_ehr.pipeline.FeeSchedulePipelineProvider;
 import org.labkey.snprc_ehr.security.ManageGroupMembersRole;
@@ -325,6 +326,12 @@ public class SNPRC_EHRModule extends ExtendedSimpleModule
     public Collection<String> getSummary(Container c)
     {
         return Collections.emptyList();
+    }
+
+    @Override
+    public @NotNull Set<Class<?>> getIntegrationTests()
+    {
+        return Set.of(SSRSNotificationTestCase.class);
     }
 
     @Override
