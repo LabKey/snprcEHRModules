@@ -20,6 +20,9 @@ import jakarta.mail.BodyPart;
 import jakarta.mail.Multipart;
 import jakarta.mail.internet.MimeMessage;
 import org.apache.commons.io.IOUtils;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.core.config.Configurator;
 import org.junit.Test;
 import org.labkey.api.data.Container;
 import org.labkey.api.security.permissions.AbstractContainerScopingTest;
@@ -41,7 +44,18 @@ public class SSRSNotificationTestCase extends AbstractContainerScopingTest
         Container c = createContainer("SSRS");
         SampleSSRSNotification notification = new SampleSSRSNotification();
         assertEquals(TEXT, String.valueOf(notification.getHtmlBody(c, getAdmin())));
-        assertNull("Not configured", notification.createMessage(c, getAdmin()));
+
+        // The missing configuration is logged as an error, which the test harness would report as a server error
+        Level previousLevel = LogManager.getLogger(AbstractSSRSNotification.class).getLevel();
+        Configurator.setLevel(AbstractSSRSNotification.class, Level.OFF);
+        try
+        {
+            assertNull("Not configured", notification.createMessage(c, getAdmin()));
+        }
+        finally
+        {
+            Configurator.setLevel(AbstractSSRSNotification.class, previousLevel);
+        }
 
         byte[] report = "%PDF-1.4 test".getBytes(StandardCharsets.US_ASCII);
         AtomicReference<String> query = new AtomicReference<>();
