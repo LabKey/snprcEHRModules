@@ -43,6 +43,7 @@ import org.labkey.api.security.SecurityManager.TransformSession;
 import org.labkey.api.security.User;
 import org.labkey.api.util.DateUtil;
 import org.labkey.api.util.FileUtil;
+import org.labkey.api.util.HtmlString;
 import org.labkey.api.util.MailHelper;
 import org.labkey.api.util.PageFlowUtil;
 import org.labkey.api.util.UnexpectedException;
@@ -101,9 +102,9 @@ public abstract class AbstractSSRSNotification implements Notification
 
     @Override
     @Nullable
-    public String getMessageBodyHTML(Container c, User u)
+    public HtmlString getHtmlBody(Container c, User u)
     {
-        return _textContent;
+        return HtmlString.of(_textContent);
     }
 
     @Nullable
@@ -180,7 +181,7 @@ public abstract class AbstractSSRSNotification implements Notification
 
                     // Text body part
                     MimeBodyPart textBodyPart = new MimeBodyPart();
-                    textBodyPart.setText(getMessageBodyHTML(c, u), null, "html");
+                    textBodyPart.setText(HtmlString.toString(getHtmlBody(c, u)), null, "html");
 
                     // PDF body part
                     DataSource dataSource = new ByteArrayDataSource(data, _format.getMimeType());
